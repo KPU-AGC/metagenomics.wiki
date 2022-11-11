@@ -1,0 +1,26 @@
+This program is a wrapper of cutadapt and is used to demultiplex pooled primers and trim their respective phased primers.
+
+## Requirements
+* parallel
+* cutadapt
+* python
+
+## Basic usage
+Phased primers are sometimes used to increase the complexity of the library but may be difficult to demultiplex.
+
+After ensuring that the active environment fulfills the requirements, run the following program to demultiplex a directory of `.fastq.gz` files using 16S/ITS Region Panel primer sets. Files will be demultiplexed into their respective primer pairs and not their pools. Use the `-h` flag for some more options.
+
+```
+python demultiplex_phased.py \
+    -o <OUTPUT_PATH> \
+    <INPUT_PATH>
+```
+
+Alternatively, you can specify a single primer set or primer pool to save on some computation time. Note that this is mutually exclusive: enter either individual primer sets or primer pools as part of the 16S/ITS Region Panel.
+
+```
+python demultiplex_phased.py \
+    -r <V_REGIONS> \ 
+    -o <OUTPUT_PATH> \
+    <INPUT_PATH>
+```

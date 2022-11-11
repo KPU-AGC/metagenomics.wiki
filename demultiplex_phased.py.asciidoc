@@ -24,3 +24,6 @@ python demultiplex_phased.py \
     -o <OUTPUT_PATH> \
     <INPUT_PATH>
 ```
+
+## Rationale
+As compared to some proprietary solution, this program performs demultiplexing into their respective primer positions with >99.5% similarity. In terms of trimming, this program also performs trimming with >99.5% similarity. In the cases of non-similar trimming, this program generally differed in trimming by 1 nucleotide.

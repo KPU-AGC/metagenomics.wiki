@@ -2,8 +2,8 @@ This program is a wrapper of cutadapt and is used to demultiplex pooled primers 
 
 ## Requirements
 * parallel
-* cutadapt
-* python
+* cutadapt >= 4.1
+* python >= 3.10.6
 
 ## Basic usage
 Phased primers are sometimes used to increase the complexity of the library but may be difficult to demultiplex.

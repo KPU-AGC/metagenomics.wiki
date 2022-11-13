@@ -1,1 +1,1 @@
-This is a test protocol.
+This is a general protocol for working with 16S metagenomics data with QIIME2.

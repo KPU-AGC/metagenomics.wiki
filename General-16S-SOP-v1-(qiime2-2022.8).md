@@ -1,11 +1,4 @@
-This is a general protocol for working with 16S metagenomics data with QIIME2 and is largely based off the [QIIME2 "Moving Pictures" tutorials](https://docs.qiime2.org/2022.8/tutorials/moving-pictures/). This is largely meant for a quick pipeline that produces some usable data ([Figure 1](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#figure-1-pipeline-overview-for-this-general-protocol)). For more detailed rationale and usage of the following plugins, go to the official QIIME2 docs.
-
-Please note: this script is a constant work-in-progress and may be updated without official notice. Take a look at the revisions to see the editing history.
-
-![qiime-analysis](https://user-images.githubusercontent.com/90236200/201806503-10320d5f-1679-4fa0-bafc-9f07d542002b.png)
-#### **Figure 1.** Pipeline overview for this general protocol.
-
-
+This is a general protocol for working with 16S metagenomics data with QIIME2 and is largely based off the [QIIME2 "Moving Pictures" tutorials](https://docs.qiime2.org/2022.8/tutorials/moving-pictures/). 
 
 ## Table of Contents
 * [Requirements](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#requirements)
@@ -15,10 +8,26 @@ Please note: this script is a constant work-in-progress and may be updated witho
   * [Jobs in Parallel](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#jobs-in-parallel)
 * [Import and Demultiplex](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#1-import-and-demultiplex)
 
+## Introduction
+
+This is largely meant for a quick pipeline that produces some usable data ([Figure 1](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#figure-1-pipeline-overview-for-this-general-protocol)). For more detailed rationale and usage of the following plugins, go to the official QIIME2 docs.
+
+Please note: this script is a constant work-in-progress and may be updated without official notice. Take a look at the revisions to see the editing history.
+
+![qiime-analysis](https://user-images.githubusercontent.com/90236200/201806503-10320d5f-1679-4fa0-bafc-9f07d542002b.png)
+#### **Figure 1.** Pipeline overview for this general protocol.
+
+
+
+
+
 ## Requirements
 This protocol is written to be used with QIIME2 (v2022.8). Although the protocol will likely still work with future versions, please keep in mind that the commands and behaviours may have slightly changed.
 
 ## Prelude
+
+### QIIME 2 Artifacts
+As you continue through the protocol, you may notice that QIIME2 files have special file extensions. The `.qza` extension denotes a QIIME2 artifact (which is essentially a disguised `.zip` file). These files are the inputs and outputs of QIIME2 plugins and is usefully contained to keep track of provenance. To access the contents of these files, use the `qiime tools` plugins ([official QIIME2 documentation](https://docs.qiime2.org/2022.8/tutorials/utilities/)). The `.qzv` extension denotes a QIIME2 visualization. These can be visualized with [QIIME2's web viewer](https://view.qiime2.org/), or natively via the command `qiime tools view` (note that this requires a display and will likely not be possible with your conda environment in WSL2.
 
 ### Filename Conventions
 For convenience, this protocol assumes that files are named in Casava 1.8 format -- this should also be the default file format when files are taken directly from the MiSeq. For sanity, check that the files follow the following:
@@ -55,3 +64,14 @@ NCORES=4
 
 ## 1. Import and Demultiplex
 ### 1.1 Import as Casava 1.8 paired-end.
+QIIME
+
+As previously mentioned, this pipeline is somewhat more streamlined with Casava 1.8 filenames. 
+
+```
+qiime tools import \
+    --type SampleData[PairedEndSequencesWithQuality] \
+    --input-path $INPUT_DIR \
+    --output-path $OUTPUT_DIR/reads.qza \
+    --input-format CasavaOneEightSingleLanePerSampleDirFmt
+```

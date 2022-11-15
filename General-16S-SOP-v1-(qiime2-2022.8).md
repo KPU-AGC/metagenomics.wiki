@@ -37,7 +37,7 @@ If the files are not in Casava 1.8 format, it is also possible to generate a man
 * [ion_fmt_to_casava.py](https://github.com/KPU-AGC/metagenomics/blob/main/iontorrent-helper-scripts/ion_fmt_to_casava.py) to simply rename everything to casava format
 
 ### Metadata
-The QIIME2 metadata file will set up the foundation for downstream analysis. Before proceeding, make sure that this file is set up properly. QIIME2 metadata files are tab-delimited files. For more information, please see the official documentation for [metadata in QIIME 2](https://docs.qiime2.org/2022.8/tutorials/metadata/). To make this process slightly easier, there is a script that can generate one from a given directory of `.fastq.gz` files: [generate_qiime2_metadata.py](https://github.com/KPU-AGC/metagenomics/blob/main/helper-scripts/generate_qiime2_metadata.py).
+The QIIME2 metadata file will set up the foundation for downstream analysis. Before proceeding, make sure that this file is set up properly. QIIME2 metadata files are tab-delimited files. For more information, please see the official documentation for [metadata in QIIME 2](https://docs.qiime2.org/2022.8/tutorials/metadata/). To make this process slightly easier, there is a script that can generate a `metadata.tab` file from a given directory of `.fastq.gz` files ([generate_qiime2_metadata.py](https://github.com/KPU-AGC/metagenomics/blob/main/helper-scripts/generate_qiime2_metadata.py)).
 
 ## 1. Import and Demultiplex
 ### 1.1 Import as Casava 1.8 paired-end.

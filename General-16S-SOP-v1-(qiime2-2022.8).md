@@ -12,3 +12,11 @@ Please note: this script is a constant work-in-progress and may be updated witho
 
 ## Requirements
 This protocol is written with QIIME2 (v2022.8) in mind. Although the protocol will likely still work with future versions, the commands and behaviours may have slightly changed. Keep this in mind.
+
+## Prelude
+
+### Metadata
+You probably want to set up the metadata file which will be the basis of most downstream analysis.
+
+## 1. Import and Demultiplex
+### 1.1 File Formatting

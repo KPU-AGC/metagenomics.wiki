@@ -9,9 +9,10 @@ Please note: this script is a constant work-in-progress and may be updated witho
 
 ## Table of Contents
 * [Requirements](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#requirements)
+* [Prelude](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#prelude)
   * [Filename Conventions](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#filename-conventions)
   * [Metadata](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#metadata)
-* [Prelude](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#prelude)
+* [Import and Demultiplex](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#1-import-and-demultiplex)
 
 ## Requirements
 This protocol is written to be used with QIIME2 (v2022.8). Although the protocol will likely still work with future versions, please keep in mind that the commands and behaviours may have slightly changed.
@@ -36,7 +37,7 @@ If the files are not in Casava 1.8 format, it is also possible to generate a man
 * [ion_fmt_to_casava.py](https://github.com/KPU-AGC/metagenomics/blob/main/iontorrent-helper-scripts/ion_fmt_to_casava.py) to simply rename everything to casava format
 
 ### Metadata
-You probably want to set up the metadata file which will be the basis of most downstream analysis.
+The QIIME2 metadata file will set up the foundation for downstream analysis. Before proceeding, make sure that this file is set up properly. QIIME2 metadata files are tab-delimited files. For more information, please see the official documentation for [metadata in QIIME 2](https://docs.qiime2.org/2022.8/tutorials/metadata/). To make this process slightly easier, there is a script that can generate one from a given directory of `.fastq.gz` files: [generate_qiime2_metadata.py](https://github.com/KPU-AGC/metagenomics/blob/main/helper-scripts/generate_qiime2_metadata.py).
 
 ## 1. Import and Demultiplex
 ### 1.1 File Formatting

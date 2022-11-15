@@ -39,5 +39,18 @@ If the files are not in Casava 1.8 format, it is also possible to generate a man
 ### Metadata
 The QIIME2 metadata file will set up the foundation for downstream analysis. Before proceeding, make sure that this file is set up properly. QIIME2 metadata files are tab-delimited files. For more information, please see the official documentation for [metadata in QIIME 2](https://docs.qiime2.org/2022.8/tutorials/metadata/). To make this process slightly easier, there is a script that can generate a `metadata.tab` file from a given directory of `.fastq.gz` files ([generate_qiime2_metadata.py](https://github.com/KPU-AGC/metagenomics/blob/main/helper-scripts/generate_qiime2_metadata.py)).
 
+In the pipeline scripts, make sure to set the path of your metadata file.
+
+```
+METADATA="metadata.tab"
+```
+
+### Jobs in Parallel
+Some QIIME2 plugins can be run in parallel to better distribute processing. This is generally more computationally efficient but be careful with how many cores you decide to allot for the pipeline. Set this to 1 if you are unsure.
+
+```
+NCORES=4
+```
+
 ## 1. Import and Demultiplex
 ### 1.1 Import as Casava 1.8 paired-end.

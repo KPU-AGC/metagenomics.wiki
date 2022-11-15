@@ -14,12 +14,26 @@ Please note: this script is a constant work-in-progress and may be updated witho
 * [Prelude](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#prelude)
 
 ## Requirements
-This protocol is written with QIIME2 (v2022.8) in mind. Although the protocol will likely still work with future versions, the commands and behaviours may have slightly changed. Keep this in mind.
+This protocol is written to be used with QIIME2 (v2022.8). Although the protocol will likely still work with future versions, please keep in mind that the commands and behaviours may have slightly changed.
 
 ## Prelude
 
 ### Filename Conventions
-asdfasdfasdf
+For convenience, this protocol assumes that files are named in Casava 1.8 format -- this should also be the default file format when files are taken directly from the MiSeq. For sanity, check that the files follow the following:
+
+`{sample-name}_S{identifier}_L{lane-number}_R{read-number}_{set-number}.fastq.gz`
+
+Each of the fields, in order:
+1. **sample-name**: this is the name of the sample. Make sure that the sample name does not contain underscores.
+1. **identifier**: this will be some number, not super important but the format does check that it's there.
+1. **lane-number**: again, probably just some number, but the formatting here is important.
+1. **read-number**: depending on whether this is paired-end or single-end, you should be expecting a 1 or 2 in your set of files. If this came off the Illumina MiSeq, this is probably paired-end -- look for a pair of files with R1 and R2 in this position. 
+1. **set-number**: probably not an important number; still make sure that it's there.
+
+If the files are not in Casava 1.8 format, it is also possible to generate a manifest file for importing. See the following scripts for more information: 
+
+* [generate_qiime2_manifest.py](https://github.com/KPU-AGC/metagenomics/blob/main/helper-scripts/generate_qiime2_manifest.py) to generate a manifest file
+* [ion_fmt_to_casava.py](https://github.com/KPU-AGC/metagenomics/blob/main/iontorrent-helper-scripts/ion_fmt_to_casava.py) to simply rename everything to casava format
 
 ### Metadata
 You probably want to set up the metadata file which will be the basis of most downstream analysis.

@@ -1,15 +1,5 @@
 This is a general protocol for working with 16S metagenomics data with QIIME2 and is largely based off the [QIIME2 "Moving Pictures" tutorials](https://docs.qiime2.org/2022.8/tutorials/moving-pictures/). 
 
-## Table of Contents
-* [Requirements](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#requirements)
-* [Prelude](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#prelude)
-  * [Filename Conventions](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#filename-conventions)
-  * [Metadata](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#metadata)
-  * [Jobs in Parallel](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#jobs-in-parallel)
-* [Import and Demultiplex](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#1-import-and-demultiplex)
-
-## Introduction
-
 This is largely meant for a quick pipeline that produces some usable data ([Figure 1](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#figure-1-pipeline-overview-for-this-general-protocol)). For more detailed rationale and usage of the following plugins, go to the official QIIME2 docs.
 
 Please note: this script is a constant work-in-progress and may be updated without official notice. Take a look at the revisions to see the editing history.
@@ -18,8 +8,13 @@ Please note: this script is a constant work-in-progress and may be updated witho
 #### **Figure 1.** Pipeline overview for this general protocol.
 
 
-
-
+## Table of Contents
+* [Requirements](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#requirements)
+* [Prelude](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#prelude)
+  * [Filename Conventions](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#filename-conventions)
+  * [Metadata](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#metadata)
+  * [Jobs in Parallel](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#jobs-in-parallel)
+* [Import and Demultiplex](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#1-import-and-demultiplex)
 
 ## Requirements
 This protocol is written to be used with QIIME2 (v2022.8). Although the protocol will likely still work with future versions, please keep in mind that the commands and behaviours may have slightly changed.

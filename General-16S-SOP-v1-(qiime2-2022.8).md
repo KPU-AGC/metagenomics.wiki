@@ -59,6 +59,14 @@ Some QIIME2 plugins can be run in parallel to better distribute processing. This
 NCORES=4
 ```
 
+### I/O Variables
+Some QIIME2 plugins can be run in parallel to better distribute processing. This is generally more computationally efficient but be careful with how many cores you decide to allot for the pipeline. Set this to 1 if you are unsure.
+
+```
+INPUT_DIR=""
+OUTPUT_DIR=""
+```
+
 ### Activate the Conda Environment
 Not having the correct conda environment active is a very common and easy source of error. If the conda environment is not active, all commands will fail as QIIME2 is not recognized as installed. If QIIME2 was installed using the tutorial in OneNote, or the [official QIIME2 docs](https://docs.qiime2.org/2022.8/install/), use the following command to activate the conda environment:
 
@@ -78,4 +86,20 @@ qiime tools import \
     --input-path $INPUT_DIR \
     --output-path $OUTPUT_DIR/reads.qza \
     --input-format CasavaOneEightSingleLanePerSampleDirFmt
+```
+
+### 1.2 Import as Casava 1.8 paired-end
+QIIME
+
+As previously mentioned, this pipeline is somewhat more streamlined with Casava 1.8 filenames. 
+
+```
+qiime cutadapt trim-paired \
+    --i-demultiplexed-sequences $OUTPUT_DIR/reads.qza \
+    --p-anywhere-f CCTACGGGNGGCWGCAG \
+    --p-anywhere-r GACTACHVGGGTATCTAATCC \
+    --p-discard-untrimmed \
+    --p-no-indels \
+    --p-cores $NCORES \
+    --o-trimmed-sequences $OUTPUT_DIR/reads_trimmed.qza
 ```

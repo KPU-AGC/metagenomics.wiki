@@ -117,3 +117,17 @@ ITS1                  CTTGGTCATTTAGAGGAAGTAA     GCTGCGTTCTTCATCGATGC
 ```
 ### 1.3 Visualize Trimming and Quality Scores
 At this point it's a good idea to at least take a look at the data.
+
+## 2. Filter and Denoise
+
+## 3. Open-Reference OTU Clustering
+
+## 4. Chimera Filtering and Abundance Filtering
+
+## 5. Taxonomic Classification
+
+## 6. Plotting Taxonomic Composition
+
+## 7. Alpha and Beta Diversity
+
+## 8. ANCOM

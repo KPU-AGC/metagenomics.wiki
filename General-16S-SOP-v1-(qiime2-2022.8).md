@@ -115,3 +115,5 @@ V5V7                  GGATTAGATACCCBRGTAGTC      ACGTCRTCCCCDCCTTCCTC
 V7V9                  YAACGAGCGMRACCC            TACGGYTACCTTGTTAYGACTT
 ITS1                  CTTGGTCATTTAGAGGAAGTAA     GCTGCGTTCTTCATCGATGC
 ```
+### 1.3 Visualize Trimming and Quality Scores
+At this point it's a good idea to at least take a look at the data.

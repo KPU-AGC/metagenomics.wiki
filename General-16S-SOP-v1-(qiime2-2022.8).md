@@ -15,6 +15,7 @@ Please note: this script is a constant work-in-progress and may be updated witho
   * [Filename Conventions](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#filename-conventions)
   * [Metadata](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#metadata)
   * [Jobs in Parallel](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#jobs-in-parallel)
+  * [Activate the Conda Environment](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#activate-the-conda-environment)
 * [Import and Demultiplex](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#1-import-and-demultiplex)
 
 ## Requirements

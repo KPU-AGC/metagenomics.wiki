@@ -4,10 +4,6 @@ This is largely meant for a quick pipeline that produces some usable data ([Figu
 
 Please note: this script is a constant work-in-progress and may be updated without official notice. Take a look at the revisions to see the editing history.
 
-![qiime-analysis](https://user-images.githubusercontent.com/90236200/201806503-10320d5f-1679-4fa0-bafc-9f07d542002b.png)
-#### **Figure 1.** Pipeline overview for this general protocol.
-
-
 ## Table of Contents
 * [Requirements](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#requirements)
 * [Prelude](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#prelude)
@@ -17,6 +13,9 @@ Please note: this script is a constant work-in-progress and may be updated witho
   * [Jobs in Parallel](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#jobs-in-parallel)
   * [Activate the Conda Environment](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#activate-the-conda-environment)
 * [Import and Demultiplex](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#1-import-and-demultiplex)
+
+![qiime-analysis](https://user-images.githubusercontent.com/90236200/201806503-10320d5f-1679-4fa0-bafc-9f07d542002b.png)
+#### **Figure 1.** Pipeline overview for this general protocol.
 
 ## Requirements
 This protocol is written to be used with QIIME2 (v2022.8). Although the protocol will likely still work with future versions, please keep in mind that the commands and behaviours may have slightly changed.

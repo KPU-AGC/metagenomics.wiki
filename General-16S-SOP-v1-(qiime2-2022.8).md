@@ -11,8 +11,11 @@ Please note: this script is a constant work-in-progress and may be updated witho
   * [Filename Conventions](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#filename-conventions)
   * [Metadata](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#metadata)
   * [Jobs in Parallel](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#jobs-in-parallel)
+  * [I/O Variables](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#io-variables)
   * [Activate the Conda Environment](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#activate-the-conda-environment)
 * [Import and Demultiplex](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#1-import-and-demultiplex)
+  * [1.1 Import as Casava 1.8 paired-end](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#11-import-as-casava-18-paired-end)
+  * [1.2 Trim (phased/pooled/multiplexed) primers with cutadapt](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#12-trim-phasedpooledmultiplexed-primers-with-cutadapt)
 
 ![qiime-analysis](https://user-images.githubusercontent.com/90236200/201806503-10320d5f-1679-4fa0-bafc-9f07d542002b.png)
 #### **Figure 1.** Pipeline overview for this general protocol.
@@ -74,7 +77,7 @@ conda activate qiime2-2022.8
 ```
 
 ## 1. Import and Demultiplex
-### 1.1 Import as Casava 1.8 paired-end.
+### 1.1 Import as Casava 1.8 paired-end
 As previously mentioned, this pipeline is somewhat more streamlined with Casava 1.8 filenames. The following command will import the raw paired-end `.fastq.gz` data as a QIIME2 artifact. For reference to pipeline diagram above, the resulting format is `SampleData[PairedEndSequencesWithQuality]`. As the format name suggests, the input sequences in this data type are paired and contain quality information which can be used for filtering downstream. 
 
 ```

@@ -58,6 +58,13 @@ Some QIIME2 plugins can be run in parallel to better distribute processing. This
 NCORES=4
 ```
 
+### Activate the Conda Environment
+Not having the correct conda environment active is a very common and easy source of error. If the conda environment is not active, all commands will fail as QIIME2 is not recognized as installed. If QIIME2 was installed using the tutorial in OneNote, or the [official QIIME2 docs](https://docs.qiime2.org/2022.8/install/), use the following command to activate the conda environment:
+
+```
+conda activate qiime2-2022.8
+```
+
 ## 1. Import and Demultiplex
 ### 1.1 Import as Casava 1.8 paired-end.
 QIIME

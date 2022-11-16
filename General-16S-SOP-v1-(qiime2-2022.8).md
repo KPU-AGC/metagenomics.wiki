@@ -75,9 +75,7 @@ conda activate qiime2-2022.8
 
 ## 1. Import and Demultiplex
 ### 1.1 Import as Casava 1.8 paired-end.
-QIIME
-
-As previously mentioned, this pipeline is somewhat more streamlined with Casava 1.8 filenames. 
+As previously mentioned, this pipeline is somewhat more streamlined with Casava 1.8 filenames. The following command will import the raw paired-end `.fastq.gz` data as a QIIME2 artifact. For reference to pipeline diagram above, the resulting format is `SampleData[PairedEndSequencesWithQuality]`. As the format name suggests, the input sequences in this data type are paired and contain quality information which can be used for filtering downstream. 
 
 ```
 qiime tools import \
@@ -87,11 +85,8 @@ qiime tools import \
     --input-format CasavaOneEightSingleLanePerSampleDirFmt
 ```
 
-### 1.2 Import as Casava 1.8 paired-end
-QIIME
-
-As previously mentioned, this pipeline is somewhat more streamlined with Casava 1.8 filenames. 
-
+### 1.2 Trim (phased/pooled/multiplexed) primers with cutadapt
+The following command will extract fastq sequences that contain the primers and will trim away everything preceding and including the primer. In the case of multiplexed or pooled primers, this is useful in isolating regions of interest and trimming for downstream analysis. In the case of phased primers, this deals with the potentially computationally difficult task of demultiplexing and trimming primers of variable length and sequence. 
 ```
 qiime cutadapt trim-paired \
     --i-demultiplexed-sequences $OUTPUT_DIR/reads.qza \
@@ -101,4 +96,19 @@ qiime cutadapt trim-paired \
     --p-no-indels \
     --p-cores $NCORES \
     --o-trimmed-sequences $OUTPUT_DIR/reads_trimmed.qza
+```
+
+* `--p-discard-untrimmed` specifies that sequences that do not contain the primer will be discarded.
+* `--p-no-indels` specifies that no insertions nor deletions are considered when scanning for the primer sequence.
+
+#### Alternative primers
+```
+Primer set            Forward (5'-3')            Reverse (5'-3')
+V1V2                  AGRGTTTGATYMTGGCTC         CTGCTGCCTYCCGTA
+V2V3                  GGCGNACGGGTGAGTAA          WTTACCGCGGCTGCTGG
+V3V4                  CCTACGGGNGGCWGCAG          GACTACHVGGGTATCTAATCC
+V4V5                  GTGYCAGCMGCCGCGGTAA        CCGYCAATTYMTTTRAGTTT
+V5V7                  GGATTAGATACCCBRGTAGTC      ACGTCRTCCCCDCCTTCCTC
+V7V9                  YAACGAGCGMRACCC            TACGGYTACCTTGTTAYGACTT
+ITS1                  CTTGGTCATTTAGAGGAAGTAA     GCTGCGTTCTTCATCGATGC
 ```

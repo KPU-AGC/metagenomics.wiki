@@ -33,6 +33,8 @@ Please note: this script is a constant work-in-progress and may be updated witho
 * [6. Plotting Taxonomic Composition](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#6-plotting-taxonomic-composition)
 * [7. Phylogenetic Tree](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#7-phylogenetic-tree)
 * [8. Alpha and Beta Diversity](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#8-alpha-and-beta-diversity)
+  * [8. 1Alpha Diversity](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#81-alpha-diversity)
+  * [8.2 Beta Diversity](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#82-beta-diversity)
 * [9. ANCOM](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#9-ancom)
 * [FAQ](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#faq)
 

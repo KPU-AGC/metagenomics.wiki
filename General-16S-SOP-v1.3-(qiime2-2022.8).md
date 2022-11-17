@@ -18,6 +18,8 @@ Please note: this script is a constant work-in-progress and may be updated witho
   * [1.2 Trim (phased/pooled/multiplexed) primers with cutadapt](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#12-trim-phasedpooledmultiplexed-primers-with-cutadapt)
   * [1.3 Visualize Trimming and Quality Scores](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#13-visualize-trimming-and-quality-scores)
  * [2. Filter and Denoise](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#2-filter-and-denoise)
+  * [2.1 Quality Score Filtering](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#21-quality-score-filtering)
+  * [2.2 Deblur Denoising](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#22-deblur-denoising)
  * [3. Open-Reference OTU Clustering](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#3-open-reference-otu-clustering)
  * [4. Chimera Filtering and Abundance Filtering](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#4-chimera-filtering-and-abundance-filtering)
  * [5. Taxonomic Classification](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#5-taxonomic-classification)

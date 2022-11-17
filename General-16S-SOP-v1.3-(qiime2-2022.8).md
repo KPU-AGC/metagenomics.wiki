@@ -72,7 +72,7 @@ NCORES=4
 ```
 
 ### I/O Variables
-Some QIIME2 plugins can be run in parallel to better distribute processing. This is generally more computationally efficient but be careful with how many cores you decide to allot for the pipeline. Set this to 1 if you are unsure.
+To make things slightly easier, especially for testing different plugins, variables can be set for the input and output directories.
 
 ```
 INPUT_DIR="raw-data"
@@ -130,22 +130,100 @@ At this point it's good practice to visualize the results of the trimming. Again
 
 ```
 qiime demux summarize \
-   --i-data $OUTPUT_DIR/reads_trimmed.qza \
-   --o-visualization $OUTPUT_DIR/reads_trimmed_summary.qzv
+    --i-data $OUTPUT_DIR/reads_trimmed.qza \
+    --o-visualization $OUTPUT_DIR/reads_trimmed_summary.qzv
 ```
 
+### 1.4 Joining Paired 
+Prior to denoising (which is the next step), the paired reads must be joined with the following command:
+```
+qiime vsearch join-pairs \
+    --i-demultiplexed-seqs $OUTPUT_DIR/reads_trimmed.qza \
+    --o-joined-sequences $OUTPUT_DIR/reads_trimmed_joined.qza
+```
 
 ## 2. Filter and Denoise
+### 2.1 Quality Score Filtering
+
+```
+qiime quality-filter q-score \
+    --i-demux $OUTPUT_DIR/reads_trimmed_joined.qza \
+    --o-filter-stats $OUTPUT_DIR/filt_stats.qza \
+    --o-filtered-sequences $OUTPUT_DIR/reads_trimmed_joined_filt.qza
+```
+
+### 2.2 Deblur Denoising
+
+```
+qiime deblur denoise-16S \
+    --i-demultiplexed-seqs $OUTPUT_DIR/reads_trimmed_joined_filt.qza \
+    --p-trim-length 270 \
+    --p-sample-stats \
+    --p-min-reads 1 \
+    --p-jobs-to-start $NCORES \
+    --output-dir $OUTPUT_DIR/deblur-output
+```
 
 ## 3. Open-Reference OTU Clustering
 
+```
+qiime vsearch cluster-features-open-reference \
+    --i-sequences $OUTPUT_DIR/deblur-output/representative_sequences.qza \
+    --i-table $OUTPUT_DIR/deblur-output/table.qza \
+    --i-reference-sequences $REFERENCE_SEQUENCES \
+    --p-perc-identity 0.97 \
+    --p-threads $NCORES \
+    --output-dir $OUTPUT_DIR/cluster-output
+```
+
 ## 4. Chimera Filtering and Abundance Filtering
 
+```
+qiime vsearch uchime-denovo \
+    --i-table $OUTPUT_DIR/cluster-output/clustered_table.qza \
+    --i-sequences $OUTPUT_DIR/cluster-output/clustered_sequences.qza \
+    --output-dir $OUTPUT_DIR/chimera-filter-output
+```
+
+```
+qiime feature-table filter-features \
+    --i-table $OUTPUT_DIR/cluster-output/clustered_table.qza \
+    --m-metadata-file $OUTPUT_DIR/chimera-filter-output/nonchimeras.qza \
+    --o-filtered-table $OUTPUT_DIR/cluster-output/clustered_table_nonchimeric.qza
+qiime feature-table filter-seqs \
+    --i-data $OUTPUT_DIR/cluster-output/clustered_sequences.qza \
+    --m-metadata-file $OUTPUT_DIR/chimera-filter-output/nonchimeras.qza \
+    --o-filtered-data $OUTPUT_DIR/cluster-output/clustered_sequences_nonchimeric.qza
+```
+
 ## 5. Taxonomic Classification
+```
+qiime feature-classifier classify-sklearn \
+    --i-reads $OUTPUT_DIR/cluster-output/clustered_sequences_nonchimeric.qza \
+    --i-classifier $CLASSIFIER \
+    --p-n-jobs $NCORES \
+    --output-dir $OUTPUT_DIR/taxa
+```
 
 ## 6. Plotting Taxonomic Composition
 
+```
+qiime taxa barplot \
+    --i-table $OUTPUT_DIR/cluster-output/clustered_table_nonchimeric_decontam.qza \
+    --i-taxonomy $OUTPUT_DIR/taxa/classification.qza \
+    --m-metadata-file $METADATA \
+    --o-visualization $OUTPUT_DIR/taxa/taxa_barplot.qzv
+```
+
 ## 7. Phylogenetic Tree
+
+```
+qiime phylogeny align-to-tree-mafft-fasttree \
+    --i-sequences $OUTPUT_DIR/cluster-output/clustered_sequences_nonchimeric.qza \
+    --p-n-threads $NCORES \
+    --output-dir $OUTPUT_DIR/tree
+```
+
 
 ## 8. Alpha and Beta Diversity
 

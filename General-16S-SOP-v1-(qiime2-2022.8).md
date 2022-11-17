@@ -17,7 +17,7 @@ Please note: this script is a constant work-in-progress and may be updated witho
   * [1.1 Import as Casava 1.8 paired-end](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#11-import-as-casava-18-paired-end)
   * [1.2 Trim (phased/pooled/multiplexed) primers with cutadapt](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#12-trim-phasedpooledmultiplexed-primers-with-cutadapt)
 
-![qiime-analysis](https://user-images.githubusercontent.com/90236200/201806503-10320d5f-1679-4fa0-bafc-9f07d542002b.png)
+![qiime-analysis](https://user-images.githubusercontent.com/90236200/202383859-f99e72fb-a122-4ce5-b85e-f6f15a9cd79e.png)
 #### **Figure 1.** Pipeline overview for this general protocol.
 
 ## Requirements

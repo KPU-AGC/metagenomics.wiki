@@ -29,7 +29,8 @@ Please note: this script is a constant work-in-progress and may be updated witho
  * [9. ANCOM](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#9-ancom)
  * [FAQ](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#faq)
 
-![qiime-analysis](https://user-images.githubusercontent.com/90236200/202383859-f99e72fb-a122-4ce5-b85e-f6f15a9cd79e.png)
+![qiime-analysis](https://user-images.githubusercontent.com/90236200/202530145-acc06bbb-ea2f-4dca-9ec1-7fe5087ed8db.png)
+
 #### **Figure 1.** Pipeline overview for this general protocol.
 
 ## Requirements
@@ -136,7 +137,10 @@ qiime demux summarize \
     --o-visualization $OUTPUT_DIR/reads_trimmed_summary.qzv
 ```
 
-### 1.4 Joining Paired 
+
+## 2A. Filter and Denoise with denoise-16S
+
+### 2A.1 Joining Paired End Reads
 Prior to denoising (which is the next step), the paired reads must be joined with the following command:
 ```
 qiime vsearch join-pairs \
@@ -144,8 +148,7 @@ qiime vsearch join-pairs \
     --o-joined-sequences $OUTPUT_DIR/reads_trimmed_joined.qza
 ```
 
-## 2. Filter and Denoise
-### 2.1 Quality Score Filtering
+### 2A.2 Quality Score Filtering
 
 ```
 qiime quality-filter q-score \
@@ -154,7 +157,7 @@ qiime quality-filter q-score \
     --o-filtered-sequences $OUTPUT_DIR/reads_trimmed_joined_filt.qza
 ```
 
-### 2.2 Deblur Denoising
+### 2A.3 Deblur Denoising
 
 ```
 qiime deblur denoise-16S \
@@ -166,7 +169,23 @@ qiime deblur denoise-16S \
     --output-dir $OUTPUT_DIR/deblur-output
 ```
 
-## 3. Open-Reference OTU Clustering
+## 2B. Filter and Denoise with DADA2
+
+### 2B.1 Deblur Denoising
+
+```
+qiime deblur denoise-16S \
+    --i-demultiplexed-seqs $OUTPUT_DIR/reads_trimmed_joined_filt.qza \
+    --p-trim-length 270 \
+    --p-sample-stats \
+    --p-min-reads 1 \
+    --p-jobs-to-start $NCORES \
+    --output-dir $OUTPUT_DIR/deblur-output
+```
+
+## 3. OTU Clustering
+
+### 3.1 Open-reference OTU Clustering with vsearch 
 
 ```
 qiime vsearch cluster-features-open-reference \
@@ -180,12 +199,16 @@ qiime vsearch cluster-features-open-reference \
 
 ## 4. Chimera Filtering and Abundance Filtering
 
+### 4.1 _De novo_ Chimera Filtering with uchime
+
 ```
 qiime vsearch uchime-denovo \
     --i-table $OUTPUT_DIR/cluster-output/clustered_table.qza \
     --i-sequences $OUTPUT_DIR/cluster-output/clustered_sequences.qza \
     --output-dir $OUTPUT_DIR/chimera-filter-output
 ```
+
+### 4.2 Filtering the Feature Tables and Sequences to Non-chimeric Sequences
 
 ```
 qiime feature-table filter-features \
@@ -199,6 +222,9 @@ qiime feature-table filter-seqs \
 ```
 
 ## 5. Taxonomic Classification
+
+### 5.1 Feature classifying with trained Naive Bayes classifier and sklearn
+
 ```
 qiime feature-classifier classify-sklearn \
     --i-reads $OUTPUT_DIR/cluster-output/clustered_sequences_nonchimeric.qza \
@@ -226,8 +252,11 @@ qiime phylogeny align-to-tree-mafft-fasttree \
     --output-dir $OUTPUT_DIR/tree
 ```
 
-
 ## 8. Alpha and Beta Diversity
+
+### 8.1 Alpha Diversity
+
+### 8.2 Beta Diversity
 
 ## 9. ANCOM
 

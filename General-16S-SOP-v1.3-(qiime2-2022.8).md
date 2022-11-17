@@ -13,9 +13,19 @@ Please note: this script is a constant work-in-progress and may be updated witho
   * [Jobs in Parallel](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#jobs-in-parallel)
   * [I/O Variables](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#io-variables)
   * [Activate the Conda Environment](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#activate-the-conda-environment)
-* [Import and Demultiplex](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#1-import-and-demultiplex)
+* [1. Import and Demultiplex](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#1-import-and-demultiplex)
   * [1.1 Import as Casava 1.8 paired-end](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#11-import-as-casava-18-paired-end)
   * [1.2 Trim (phased/pooled/multiplexed) primers with cutadapt](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#12-trim-phasedpooledmultiplexed-primers-with-cutadapt)
+  * [1.3 Visualize Trimming and Quality Scores](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#13-visualize-trimming-and-quality-scores)
+ * [2. Filter and Denoise](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#2-filter-and-denoise)
+ * [3. Open-Reference OTU Clustering](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#3-open-reference-otu-clustering)
+ * [4. Chimera Filtering and Abundance Filtering](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#4-chimera-filtering-and-abundance-filtering)
+ * [5. Taxonomic Classification](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#5-taxonomic-classification)
+ * [6. Plotting Taxonomic Composition](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#6-plotting-taxonomic-composition)
+ * [7. Phylogenetic Tree](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#7-phylogenetic-tree)
+ * [8. Alpha and Beta Diversity](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#8-alpha-and-beta-diversity)
+ * [9. ANCOM](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#9-ancom)
+ * [FAQ](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#faq)
 
 ![qiime-analysis](https://user-images.githubusercontent.com/90236200/202383859-f99e72fb-a122-4ce5-b85e-f6f15a9cd79e.png)
 #### **Figure 1.** Pipeline overview for this general protocol.
@@ -116,7 +126,14 @@ V7V9                  YAACGAGCGMRACCC            TACGGYTACCTTGTTAYGACTT
 ITS1                  CTTGGTCATTTAGAGGAAGTAA     GCTGCGTTCTTCATCGATGC
 ```
 ### 1.3 Visualize Trimming and Quality Scores
-At this point it's a good idea to at least take a look at the data.
+At this point it's good practice to visualize the results of the trimming. Again, these can be viewed using [QIIME2's web viewer](https://view.qiime2.org/), or natively via the command `qiime tools view`.
+
+```
+qiime demux summarize \
+   --i-data $OUTPUT_DIR/reads_trimmed.qza \
+   --o-visualization $OUTPUT_DIR/reads_trimmed_summary.qzv
+```
+
 
 ## 2. Filter and Denoise
 

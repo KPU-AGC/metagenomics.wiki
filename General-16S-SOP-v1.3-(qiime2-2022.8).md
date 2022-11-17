@@ -17,17 +17,24 @@ Please note: this script is a constant work-in-progress and may be updated witho
   * [1.1 Import as Casava 1.8 paired-end](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#11-import-as-casava-18-paired-end)
   * [1.2 Trim (phased/pooled/multiplexed) primers with cutadapt](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1-(qiime2-2022.8)#12-trim-phasedpooledmultiplexed-primers-with-cutadapt)
   * [1.3 Visualize Trimming and Quality Scores](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#13-visualize-trimming-and-quality-scores)
- * [2. Filter and Denoise](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#2-filter-and-denoise)
-  * [2.1 Quality Score Filtering](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#21-quality-score-filtering)
-  * [2.2 Deblur Denoising](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#22-deblur-denoising)
- * [3. Open-Reference OTU Clustering](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#3-open-reference-otu-clustering)
- * [4. Chimera Filtering and Abundance Filtering](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#4-chimera-filtering-and-abundance-filtering)
- * [5. Taxonomic Classification](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#5-taxonomic-classification)
- * [6. Plotting Taxonomic Composition](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#6-plotting-taxonomic-composition)
- * [7. Phylogenetic Tree](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#7-phylogenetic-tree)
- * [8. Alpha and Beta Diversity](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#8-alpha-and-beta-diversity)
- * [9. ANCOM](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#9-ancom)
- * [FAQ](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#faq)
+* [2A. Filter and Denoise with denoise-16S](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#2a-filter-and-denoise-with-denoise-16s)
+  * [2A.1 Joining Paired End Reads](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#2a1-joining-paired-end-reads)
+  * [2A.2 Quality Score Filtering](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#2a2-quality-score-filtering)
+  * [2A.3 Deblur Denoising](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#2a3-deblur-denoising)
+* [2B. Filter and Denoise with DADA2](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#2b-filter-and-denoise-with-dada2)
+  * [2B.1 DADA2 denoising](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#2b1-dada2-denoising)
+* [3. Open-Reference OTU Clustering](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#3-open-reference-otu-clustering)
+  * [3.1 Open-reference OTU Clustering with vsearch](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#31-open-reference-otu-clustering-with-vsearch)
+* [4. Chimera Filtering and Abundance Filtering](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#4-chimera-filtering-and-abundance-filtering)
+  * [4.1 De novo Chimera Filtering with uchime](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#41-de-novo-chimera-filtering-with-uchime)
+  * [4.2 Filtering the Feature Tables and Sequences to Non-chimeric Sequences](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#42-filtering-the-feature-tables-and-sequences-to-non-chimeric-sequences)
+* [5. Taxonomic Classification](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#5-taxonomic-classification)
+  * [5.1 Feature classifying with trained Naive Bayes classifier and sklearn](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#51-feature-classifying-with-trained-naive-bayes-classifier-and-sklearn)
+* [6. Plotting Taxonomic Composition](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#6-plotting-taxonomic-composition)
+* [7. Phylogenetic Tree](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#7-phylogenetic-tree)
+* [8. Alpha and Beta Diversity](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#8-alpha-and-beta-diversity)
+* [9. ANCOM](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#9-ancom)
+* [FAQ](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#faq)
 
 ![qiime-analysis](https://user-images.githubusercontent.com/90236200/202530145-acc06bbb-ea2f-4dca-9ec1-7fe5087ed8db.png)
 
@@ -171,7 +178,7 @@ qiime deblur denoise-16S \
 
 ## 2B. Filter and Denoise with DADA2
 
-### 2B.1 Deblur Denoising
+### 2B.1 DADA2 Denoising
 
 ```
 qiime deblur denoise-16S \

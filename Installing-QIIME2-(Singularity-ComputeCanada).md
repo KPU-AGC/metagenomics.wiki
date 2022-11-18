@@ -3,9 +3,9 @@
 QIIME2 (read: chime-two) is a valuable open-source pipeline for microbiome analysis. [Read the official ComputeCanada documentation on QIIME2 here.](https://docs.alliancecan.ca/wiki/QIIME) Unfortunately, there are issues related to QIIME2 installations with Anaconda/Miniconda on ComputeCanada. As a result, its usage is somewhat more involved.
 
 ## Table of Contents
-* Installation directly on ComputeCanada
-* Usage
-* FAQ/Common Errors
+* [Installation directly on ComputeCanada](https://github.com/KPU-AGC/metagenomics/wiki/Installing-QIIME2-(Singularity-ComputeCanada)#installation-directly-on-computecanada)
+* [Usage](https://github.com/KPU-AGC/metagenomics/wiki/Installing-QIIME2-(Singularity-ComputeCanada)#usage)
+* [FAQ/Common Errors](https://github.com/KPU-AGC/metagenomics/wiki/Installing-QIIME2-(Singularity-ComputeCanada)#faqcommon-errors)
 
 ## Installation directly on ComputeCanada
 **Note**: This step should not be required as of 2022-08-29.

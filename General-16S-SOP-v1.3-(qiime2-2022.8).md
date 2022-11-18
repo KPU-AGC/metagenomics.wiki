@@ -38,6 +38,8 @@ Please note: this script is a constant work-in-progress and may be updated witho
 * [9. ANCOM](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#9-ancom)
 * [FAQ](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#faq)
 
+> 
+
 ![qiime-analysis](https://user-images.githubusercontent.com/90236200/202530145-acc06bbb-ea2f-4dca-9ec1-7fe5087ed8db.png)
 
 #### **Figure 1.** Pipeline overview for this general protocol.
@@ -199,6 +201,7 @@ qiime deblur denoise-16S \
 
 ## 3. OTU clustering
 ### 3.1 Open-reference OTU clustering with vsearch 
+After filtering and denoising, the sequences which are somewhat similar to each other are clustered into operational taxonomy units (OTUs). QIIME2 provides 3 methods for OTU clustering: (1) _de novo_ OTU clustering; (2) closed-reference OTU clustering; (3) open-reference OTU clustering.
 
 ```
 qiime vsearch cluster-features-open-reference \
@@ -210,10 +213,36 @@ qiime vsearch cluster-features-open-reference \
     --output-dir $OUTPUT_DIR/cluster-output
 ```
 
+* `--p-perc-identity` specifies the threshold for clustering against the reference. 97% is a standard threshold value.
+
+
+### 3.2 Choosing an OTU clustering method
+Although our lab protocols tend towards open-reference OTU clustering, there are some merits to using the other kinds as well. QIIME has a useful set of pros and cons that are paraphrased here ([official QIIME documentation](http://qiime.org/tutorials/otu_picking.html)).
+
+**_De novo_ OTU clustering**: _De novo_ clustering performs clustering on all reads against just each other, i.e. without using a reference database of reads.
+
+  * **PROS**: all reads clustered
+
+  * **CONS**: speed; very slow
+
+**Closed-reference OTU clustering**: In closed-reference OTU clustering, reads are clustered according to a reference database of reads. Reads that are not clustered are discared. 
+
+  * **PROS**: fastest method; taxonomy is well-curated
+
+  * **CONS**: no novel diversity
+
+**Open-reference OTU clustering**: In open-reference OTU clustering, reads are initially clustered using a reference database of reads. Reads that are not clustered are instead put through _de novo_ OTU clustering.
+
+  * **PROS**: all reads clustered
+
+  * **CONS**: slow
+
 ## 4. Chimera filtering and abundance filtering
 
 ### 4.1 _De novo_ chimera filtering with uchime
+Chimeric sequences are sequences that are erroneously formed by two biological sequenced being joined together. This occurs during PCR reactions and is common in amplicon sequencing because of how similar the amplified sequences are. It may be somewhat self-explanatory that analysis should discard chimeric sequences.
 
+The following command uses uchime to identify chimeric sequences _de novo_. Alternatively, `uchime-ref` can be used to perform reference-based chimera filtering with vsearch ([official QIIME2 documentation](https://docs.qiime2.org/2022.8/plugins/available/vsearch/uchime-ref/)).
 ```
 qiime vsearch uchime-denovo \
     --i-table $OUTPUT_DIR/cluster-output/clustered_table.qza \
@@ -222,7 +251,7 @@ qiime vsearch uchime-denovo \
 ```
 
 ### 4.2 Filtering the feature tables and sequences to non-chimeric sequences
-
+After identifying the non-chimeric sequences, the feature tables containing sequences and features must also be filtered to only include non-chimeras. The following set of commands will perform filtering on both the resulting feature table and sequences from OTU clustering.
 ```
 qiime feature-table filter-features \
     --i-table $OUTPUT_DIR/cluster-output/clustered_table.qza \

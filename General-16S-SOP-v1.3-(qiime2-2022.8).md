@@ -1,6 +1,6 @@
 This is a general protocol for working with 16S metagenomics data with QIIME2 and is largely based off the [QIIME2 "Moving Pictures" tutorials](https://docs.qiime2.org/2022.8/tutorials/moving-pictures/) and the [Langille Lab's Amplicon SOP](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2022.2)).
 
-This protocol is meant as a quick pipeline that produces some usable data ([Figure 1](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#figure-1-pipeline-overview-for-this-general-protocol)). For more detailed rationale and usage of the following plugins, go to the official QIIME2 docs.
+This protocol is meant as a quick pipeline that produces some usable data ([Figure 1](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#figure-1-pipeline-overview-for-this-general-protocol)). For more detailed rationale and usage of the following plugins, go to the [official QIIME2 docs](https://docs.qiime2.org/2022.8/).
 
 Please note: this script is a constant work-in-progress and may be updated without official notice. The script in its entirety should be located in the [`metagenomics/pipeline-scripts/` directory](https://github.com/KPU-AGC/metagenomics/tree/main/pipeline-scripts). Take a look at the revisions to see the editing history.
 

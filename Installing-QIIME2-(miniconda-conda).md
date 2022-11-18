@@ -4,9 +4,9 @@ This documentation is abridged from the official QIIME2 documentation ([Natively
 QIIME2 is only available in Unix-derived systems -- i.e., Linux, WSL, etc. This protocol assumes that you are running on WSL/Linux. The easiest (and recommended) way to install QIIME2 is via the environment and package manager, conda. Miniconda2 and Miniconda3 should both work with this. If you've been following the lab protocols for bioinformatics processing, you likely have Miniconda3.
 
 ## Table of Contents
-* [Installation directly on ComputeCanada](https://github.com/KPU-AGC/metagenomics/wiki/Installing-QIIME2-(Singularity-ComputeCanada)#installation-directly-on-computecanada)
-* [Usage](https://github.com/KPU-AGC/metagenomics/wiki/Installing-QIIME2-(Singularity-ComputeCanada)#usage)
-* [FAQ/Common Errors](https://github.com/KPU-AGC/metagenomics/wiki/Installing-QIIME2-(Singularity-ComputeCanada)#faqcommon-errors)
+* [Installing conda natively](https://github.com/KPU-AGC/metagenomics/wiki/Installing-QIIME2-(miniconda-conda)#installing-conda-natively)
+* [Updating QIIME2](https://github.com/KPU-AGC/metagenomics/wiki/Installing-QIIME2-(miniconda-conda)#updating-qiime2)
+* [FAQ/Common Errors](https://github.com/KPU-AGC/metagenomics/wiki/Installing-QIIME2-(miniconda-conda)#faqcommon-errors)
 
 ## Installing conda natively
 **1. Update conda**.

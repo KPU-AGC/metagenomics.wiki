@@ -1,6 +1,6 @@
 - [Wiki home](https://github.com/KPU-AGC/metagenomics/wiki)
 
-**QIIME2 protocols and documents**
+**QIIME2 protocols and tutorials**
 
 Installing QIIME2: [(Singularity/ComputeCanada)](https://github.com/KPU-AGC/metagenomics/wiki/Installing-QIIME2-(Singularity-or-ComputeCanada)) or (conda)
 

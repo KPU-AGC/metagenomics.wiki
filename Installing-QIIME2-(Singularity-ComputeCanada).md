@@ -26,7 +26,7 @@ Note that qiime2-2022.2 has been selected below. Navigate to quay.io/qiime2 to s
 [name@server ~]$ singularity build qiime2-2022.2.sif docker://quay.io/qiime2/core:2022.2 
 ```
 
-**3. Test the installation of QIIME2. If correctly installed, this should produce a list of commands. **
+**3. Test the installation of QIIME2.** If correctly installed, this should produce a list of commands.
 ```
 [name@server ~]$ singularity exec qiime2-2022.2.sif qiime 
 ```

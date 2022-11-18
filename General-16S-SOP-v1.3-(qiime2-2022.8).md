@@ -24,12 +24,14 @@ Please note: this script is a constant work-in-progress and may be updated witho
 * [2B. Filter and denoise with DADA2](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#2b-filter-and-denoise-with-dada2)
   * [2B.1 DADA2 denoising](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#2b1-dada2-denoising)
 * [3. Open-reference OTU clustering](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#3-open-reference-otu-clustering)
-  * [3.1 Open-reference OTU clustering with vsearch](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#31-open-reference-otu-clustering-with-vsearch)
+  * [3.1 Choosing an OTU clustering method](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#31-choosing-an-otu-clustering-method)
+  * [3.2 Open-reference OTU clustering with vsearch](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#32-open-reference-otu-clustering-with-vsearch)
 * [4. Chimera filtering and abundance filtering](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#4-chimera-filtering-and-abundance-filtering)
   * [4.1 _De novo_ chimera filtering with uchime](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#41-de-novo-chimera-filtering-with-uchime)
   * [4.2 Filtering the feature tables and sequences to non-chimeric sequences](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#42-filtering-the-feature-tables-and-sequences-to-non-chimeric-sequences)
 * [5. Taxonomic classification](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#5-taxonomic-classification)
-  * [5.1 Feature classifying with trained naive Bayes classifier and sklearn](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#51-feature-classifying-with-trained-naive-bayes-classifier-and-sklearn)
+  * [5.1 Acquiring a trained taxonomic classifier](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#51-acquiring-a-trained-taxonomic-classifier)
+  * [5.2 Feature classifying with trained naive Bayes classifier and sklearn](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#52-feature-classifying-with-trained-naive-bayes-classifier-and-sklearn)
 * [6. Plotting taxonomic composition](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#6-plotting-taxonomic-composition)
 * [7. Phylogenetic tree](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#7-phylogenetic-tree)
 * [8. Alpha and beta diversity](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#8-alpha-and-beta-diversity)
@@ -38,14 +40,12 @@ Please note: this script is a constant work-in-progress and may be updated witho
 * [9. ANCOM](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#9-ancom)
 * [FAQ](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8)#faq)
 
-> 
-
 ![qiime-analysis](https://user-images.githubusercontent.com/90236200/202530145-acc06bbb-ea2f-4dca-9ec1-7fe5087ed8db.png)
 
 #### **Figure 1.** Pipeline overview for this general protocol.
 
 ## Requirements
-This protocol is written to be used with QIIME2 (v2022.8). Although the protocol will likely still work with future versions, please keep in mind that the commands and behaviours may have slightly changed.
+This protocol is written to be used with QIIME2 (v2022.8) which can be installed using conda [official QIIME2 documentation](https://docs.qiime2.org/2022.8/install/native/#install-qiime-2-within-a-conda-environment). Although the protocol will likely still work with future versions, please keep in mind that the commands and behaviours may have slightly changed.
 
 ## Prelude
 
@@ -126,6 +126,7 @@ qiime cutadapt trim-paired \
     --o-trimmed-sequences $OUTPUT_DIR/reads_trimmed.qza
 ```
 
+* `--p-anywhere-f`/`--p-anywhere-r` specify the "adapter" or primer sequences that can be found anywhere in the forward and reverse reads, respectively.
 * `--p-discard-untrimmed` specifies that sequences that do not contain the primer will be discarded.
 * `--p-no-indels` specifies that no insertions nor deletions are considered when scanning for the primer sequence.
 
@@ -187,36 +188,24 @@ qiime deblur denoise-16S \
 ## 2B. Filter and denoise with DADA2
 
 ### 2B.1 DADA2 denoising
+DADA2 is a denoising method that is more natively adapted to Illumina paired-end amplicon sequencing. As a result of this, the setup is much more straightforward -- there is no read joining or quality filtering. As part of its Illumina sequencing support, this method also takes into account PhiX spiking. One downside is that this method is much more computationally intensive.
 
 ```
-qiime deblur denoise-16S \
+qiime dada2 denoise-paired \
     --i-demultiplexed-seqs $OUTPUT_DIR/reads_trimmed_joined_filt.qza \
-    --p-trim-length 270 \
-    --p-sample-stats \
-    --p-min-reads 1 \
-    --p-jobs-to-start $NCORES \
+    --p-trunc-len-f 270 \
+    --p-trunc-len-r 210 \
+    --p-max-ee-f 2 \
+    --p-max-ee-r 3 \
+    --p-n-threads $NCORES \
     --output-dir $OUTPUT_DIR/deblur-output
 ```
 
+* `--p-trunc-len-f`/`--p-trunc-len-r` specifies the length at which sequences should be truncated in the forward and reverse reads, respectively. 270 bp for the forward reads and 210 bp for the reverse reads are generalized for Illumina paired-end 2x150bp amplicon sequencing, but it would be beneficial to customize this as needed.
+* `--p-max-ee-f`/`--p-max-ee-r` specifies the number of acceptable errors in the forward and reverse reads, respectively.
 
 ## 3. OTU clustering
-### 3.1 Open-reference OTU clustering with vsearch 
-After filtering and denoising, the sequences which are somewhat similar to each other are clustered into operational taxonomy units (OTUs). QIIME2 provides 3 methods for OTU clustering: (1) _de novo_ OTU clustering; (2) closed-reference OTU clustering; (3) open-reference OTU clustering.
-
-```
-qiime vsearch cluster-features-open-reference \
-    --i-sequences $OUTPUT_DIR/deblur-output/representative_sequences.qza \
-    --i-table $OUTPUT_DIR/deblur-output/table.qza \
-    --i-reference-sequences $REFERENCE_SEQUENCES \
-    --p-perc-identity 0.97 \
-    --p-threads $NCORES \
-    --output-dir $OUTPUT_DIR/cluster-output
-```
-
-* `--p-perc-identity` specifies the threshold for clustering against the reference. 97% is a standard threshold value.
-
-
-### 3.2 Choosing an OTU clustering method
+### 3.1 Choosing an OTU clustering method
 Although our lab protocols tend towards open-reference OTU clustering, there are some merits to using the other kinds as well. QIIME has a useful set of pros and cons that are paraphrased here ([official QIIME documentation](http://qiime.org/tutorials/otu_picking.html)).
 
 **_De novo_ OTU clustering**: _De novo_ clustering performs clustering on all reads against just each other, i.e. without using a reference database of reads.
@@ -236,6 +225,24 @@ Although our lab protocols tend towards open-reference OTU clustering, there are
   * **PROS**: all reads clustered
 
   * **CONS**: slow
+
+### 3.2 Open-reference OTU clustering with vsearch 
+After filtering and denoising, the sequences which are somewhat similar to each other are clustered into operational taxonomy units (OTUs). QIIME2 provides 3 methods for OTU clustering: (1) _de novo_ OTU clustering; (2) closed-reference OTU clustering; (3) open-reference OTU clustering.
+
+```
+qiime vsearch cluster-features-open-reference \
+    --i-sequences $OUTPUT_DIR/deblur-output/representative_sequences.qza \
+    --i-table $OUTPUT_DIR/deblur-output/table.qza \
+    --i-reference-sequences $REFERENCE_SEQUENCES \
+    --p-perc-identity 0.97 \
+    --p-threads $NCORES \
+    --output-dir $OUTPUT_DIR/cluster-output
+```
+
+* `--p-perc-identity` specifies the threshold for clustering against the reference. 97% is a standard threshold value.
+
+
+
 
 ## 4. Chimera filtering and abundance filtering
 
@@ -265,7 +272,14 @@ qiime feature-table filter-seqs \
 
 ## 5. Taxonomic classification
 
-### 5.1 Feature classifying with trained naive Bayes classifier and sklearn
+### 5.1 Acquiring a trained taxonomic classifier
+
+
+### 5.2 Feature classifying with trained naive Bayes classifier and sklearn
+At this point, all the clustering and chimera filtering is complete, but clusters do not have any taxonomic classification -- they are identifiable only by hashes or unique identifiers. For downstream analysis, it is useful (read: necessary) to taxonomically classify the clusters. This method uses a pre-trained naive Bayes classifier. It is important at this stage to be aware of the dataset that the classifier was trained on -- e.g., the database of reference sequences or the region of the marker gene used.
+
+
+**Note**: This is absolutely the most computationally intensive step of this protocol. If not enough memory has been allocated to this process, this script will definitely crash and none of the subsequent plugins will work.
 
 ```
 qiime feature-classifier classify-sklearn \

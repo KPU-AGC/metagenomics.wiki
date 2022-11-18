@@ -1,1 +1,2 @@
-Welcome to the metagenomics wiki!
+Welcome to KPU AGC's microbial metagenomics wiki!
+

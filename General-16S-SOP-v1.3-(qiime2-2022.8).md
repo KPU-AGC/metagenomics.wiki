@@ -316,4 +316,30 @@ qiime phylogeny align-to-tree-mafft-fasttree \
 
 ## 9. ANCOM
 
+### 9.1 Collapsing taxonomy
+```
+qiime taxa collapse \
+    --i-table $OUTPUT_DIR/cluster-output/clustered_table_nonchimeric_decontam.qza \
+    --i-taxonomy $OUTPUT_DIR/taxa/classification.qza \
+    --p-level 6 \
+    --o-collapsed-table $OUTPUT_DIR/taxa/collapsed_taxonomy.qza
+```
+
+### 9.2 Adding pseudocounts for funsies
+```
+qiime composition add-pseudocount \
+   --i-table $OUTPUT_DIR/taxa/collapsed_taxonomy.qza \
+   --p-pseudocount 1 \
+   --o-composition-table $OUTPUT_DIR/cluster-output/clustered_table_pseudocount.qza
+```
+
+### 9.3 ANCOM
+```
+qiime composition ancom \
+   --i-table $OUTPUT_DIR/cluster-output/clustered_table_pseudocount.qza \
+   --m-metadata-file $METADATA \
+   --m-metadata-column $CATEGORY \
+   --output-dir $OUTPUT_DIR/ancom_output
+```
+
 ## FAQ

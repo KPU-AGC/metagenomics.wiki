@@ -2,6 +2,8 @@
 
 **QIIME2 protocols and documents**
 
+Installing QIIME2: [(Singularity/ComputeCanada)](https://github.com/KPU-AGC/metagenomics/wiki/Installing-QIIME2-(Singularity-or-ComputeCanada)) or (conda)
+
 [General 16S SOP v1.3 (qiime2-2022.8)](https://github.com/KPU-AGC/metagenomics/wiki/General-16S-SOP-v1.3-(qiime2-2022.8))
 
 [General ITS SOP v1.0 (qiime2-2022.8)](https://github.com/KPU-AGC/metagenomics/wiki/General-ITS-SOP-v1.0-(qiime2-2022.8))

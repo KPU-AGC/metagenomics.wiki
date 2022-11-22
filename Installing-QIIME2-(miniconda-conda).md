@@ -24,7 +24,9 @@ wget https://data.qiime2.org/distro/core/qiime2-2022.8-py38-linux-conda.yml
 # this will use conda to solve the environment and install the necessary packages  
 # from the environment file you just retrieved and will name it 'qiime2-2022.8' 
 conda env create -n qiime2-2022.8 --file qiime2-2022.8-py38-linux-conda.yml 
+```
 
+```
 # optionally, delete the environment file as it is no longer necessary to use the 
 # newly-created conda environment 
 rm qiime2-2022.8-py38-linux-conda.yml 

@@ -11,12 +11,12 @@ QIIME2 is only available in Unix-derived systems -- i.e., Linux, WSL, etc. This 
 ## Installing conda natively
 **1. Update conda**.
 The first step, assuming conda is already installed, is to ensure that you're running the latest version of conda. 
-```
+```shell
 conda update conda
 ```
 
 **2. Install QIIME2 within a conda environment**. If you are familiar with the conda paradigm, this workflow is rather standard: you will create a conda environment from an environment file. Note that there are some differences between distributions of QIIME2. It is recommended that each distribution be given their own environment -- i.e., have qiime2-2022.8 be a different environment from qiime2-2022.2.  
-```
+```shell
 # this retrieves the environment file for your qiime2 distribution (in this case 
 # it's qiime2-2022.8) 
 wget https://data.qiime2.org/distro/core/qiime2-2022.8-py38-linux-conda.yml 
@@ -26,14 +26,14 @@ wget https://data.qiime2.org/distro/core/qiime2-2022.8-py38-linux-conda.yml
 conda env create -n qiime2-2022.8 --file qiime2-2022.8-py38-linux-conda.yml 
 ```
 
-```
+```shell
 # optionally, delete the environment file as it is no longer necessary to use the 
 # newly-created conda environment 
 rm qiime2-2022.8-py38-linux-conda.yml 
 ```
 
 **3. Activate and test the environment**. Note that to use the conda environment (and the packages installed therein), the conda environment must be activated.
-```
+```shell
 conda activate qiime2-2022.8 
  
 # this command deactivates your current environment and returns to (base) 
